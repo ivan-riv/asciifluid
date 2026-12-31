@@ -1,12 +1,6 @@
 # asciifluid
 
-a simple terminal fluid interface inspired by endoh1.c <br>
-this one however is not obfuscated and you can make it go wooshy wooshy by dragging your terminal window
-its also pretty finnicky and prone to the fluid quantum tunneling out of walls if you go fast enough :)
-
-# asciifluid
-
-a simple terminal fluid interface inspired by endoh1.c <br>
+a simple terminal fluid sim inspired by endoh1.c <br>
 this one however is not obfuscated and you can make it go wooshy wooshy by dragging your terminal window
 its also pretty finnicky and prone to the fluid quantum tunneling out of walls if you go fast enough :)
 
@@ -15,36 +9,37 @@ its also pretty finnicky and prone to the fluid quantum tunneling out of walls i
 go to a desired directory and clone this repository
 
 ```console
-git clone https://github.com/ivan-riv/fluidsim
+git clone https://github.com/ivan-riv/asciifluid
 ```
 install the required dependencies
 
-```console
-sudo pacman -S --needed gcc make libx11 #for archlinux(btw)
-```
+for archlinux(btw)
 
 ```console
-sudo apt install build-essential libx11-dev libc6 #for debian/ubuntu i think... idk man figure it out ;-;
+sudo pacman -S --needed gcc make libx11 
 ```
 
+for ubuntu/debian
+
 ```console
-sudo dnf install gcc make libX11-devel libX11 #for fedora
+sudo apt install build-essential libx11-dev 
+```
+for fedora
+
+```console
+sudo dnf install gcc make libX11-devel libX11
 ```
 
 then to install it
 
 ```console
-make install PREFIX=$HOME/.local
-``` 
-for a local install
-
-```console
 sudo make install
 ```
-for a global install
-
 after its done: 
 ```console
-asciifluid --[water or honey] file.txt
+asciifluid --water foo.txt
+```
+```console
+asciifluid --honey foo.txt
 ```
 you can use the test.txt file in this repo
