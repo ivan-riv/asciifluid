@@ -85,6 +85,24 @@ void stop(int sig){
 }
 
 
+static int solid(const sim_t *sim, double x, double y){
+    if (!(x>=0 && x<sim->width && y>=0 && y<2*sim->height)) return 0;
+    return sim->particles[(size_t)y*sim->width + (size_t)x].is_wall;
+}
+
+static void move_particle(const sim_t *sim, particle_t *p, double dt){
+    double dx = fmax(-4, fmin(4, p->vel.x*dt));
+    double dy = fmax(-4, fmin(4, p->vel.y*dt));
+    int hops = 1 + (int)(fmax(fabs(dx), fabs(dy))/0.5);
+    dx /= hops; dy /= hops;
+    for (int i=0; i<hops; i++){
+        if (solid(sim, p->pos.x+dx, p->pos.y)) { p->vel.x *= -0.5; dx *= -0.5; }
+        else p->pos.x += dx;
+        if (solid(sim, p->pos.x, p->pos.y+dy)) { p->vel.y *= -0.5; dy *= -0.5; }
+        else p->pos.y += dy;
+    }
+}
+
 void update_particles(sim_t *sim,double dt){
 
     int n = 2*sim->height*sim->width;
@@ -169,8 +187,7 @@ void update_particles(sim_t *sim,double dt){
             }
             p->vel.x+=p->acc.x/10 * dt;
             p->vel.y+=p->acc.y/10 *dt;
-            p->pos.x += p->vel.x * dt;
-            p->pos.y += p->vel.y * dt;
+            move_particle(sim, p, dt);
 
         }
     }
@@ -450,7 +467,7 @@ int main(int argc, char **argv){
         if (s > 1) s = 1;
         if (s > 0 && get_window_pos(&wx, &wy)){
             double nvx = (wx-oldx)/cw/s, nvy = (wy-oldy)/ch/s;
-            shake(&sim, fmax(-0.25, fmin(0.25, nvx-vx)), fmax(-0.25, fmin(0.25, nvy-vy)));  //magic number, dont change or stuff will quantum tunnel more
+            shake(&sim, fmax(-0.4, fmin(0.4, 2*(nvx-vx))), fmax(-0.4, fmin(0.4, nvy-vy)));  //magic number, dont change, or actually it may be changeable now idk
             vx = nvx; vy = nvy; oldx = wx; oldy = wy;
         }
         for (int k=0; k<4; k++) {update_particles(&sim, s/4);}

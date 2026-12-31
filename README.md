@@ -2,7 +2,6 @@
 
 a simple terminal fluid sim inspired by endoh1.c <br>
 this one however is not obfuscated and you can make it go wooshy wooshy by dragging your terminal window
-its also pretty finnicky and prone to the fluid quantum tunneling out of walls if you go fast enough :)
 
 ## how to install
 
