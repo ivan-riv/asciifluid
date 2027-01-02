@@ -8,7 +8,7 @@ this one however is not obfuscated and you can make it go wooshy wooshy by dragg
 go to a desired directory and clone this repository
 
 ```console
-git clone https://github.com/ivan-riv/asciifluid
+git clone https://github.com/ivan-titor/asciifluid
 ```
 install the required dependencies
 
